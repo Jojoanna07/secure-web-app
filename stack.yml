@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  redis:
+    image: redis:8
+    volumes:
+      - redis-data:/data
+      - ./redis-entrypoint.sh:/usr/local/bin/redis-entrypoint.sh
+    entrypoint: ["/usr/local/bin/redis-entrypoint.sh"]
+    secrets:
+      - source: redis_password
+        target: redis_password
+
+  web:
+    image: secure-web-app-web:latest
+    ports:
+      - "5000:5000"
+    secrets:
+      - source: redis_password
+        target: redis_password
+    depends_on:
+      - redis
+
+volumes:
+  redis-data:
+
+secrets:
+  redis_password:
+    external: true

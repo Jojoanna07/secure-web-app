@@ -1,0 +1,4 @@
+redis.conf
+secrets/
+*.env
+*.secret
